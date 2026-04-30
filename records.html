@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-record">Add Record</a>
+        <a href="/records">Records</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/predict">Predict</a>
+    </div>
+
+    <div class="container">
+        <h1>All Surveillance Records</h1>
+
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Zone</th>
+                <th>Movement</th>
+                <th>Persons</th>
+                <th>Vehicles</th>
+                <th>Night</th>
+                <th>Temp</th>
+                <th>Signal</th>
+                <th>Alert</th>
+                <th>Prediction</th>
+                <th>Risk</th>
+                <th>Status</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row.timestamp }}</td>
+                <td>{{ row.zone_id }}</td>
+                <td>{{ row.movement_score }}</td>
+                <td>{{ row.person_count }}</td>
+                <td>{{ row.vehicle_count }}</td>
+                <td>{{ row.night_activity }}</td>
+                <td>{{ row.temperature }}</td>
+                <td>{{ row.signal_loss }}</td>
+                <td>{{ row.alert_level }}</td>
+                <td>{{ row.prediction }}</td>
+                <td>{{ row.risk_score }}</td>
+                <td>{{ row.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-record">Add Record</a>
+        <a href="/records">Records</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/predict">Predict</a>
+    </div>
+
+    <div class="container">
+        <h1>Analytics</h1>
+
+        <div class="chart-grid">
+            <img src="{{ url_for('static', filename='charts/activity_chart.png') }}" alt="Activity Chart">
+            <img src="{{ url_for('static', filename='charts/zone_chart.png') }}" alt="Zone Chart">
+            <img src="{{ url_for('static', filename='charts/threat_chart.png') }}" alt="Threat Chart">
+        </div>
+
+        <h2 style="margin-top:30px;">Zone Summary</h2>
+        <table>
+            <tr>
+                <th>Zone ID</th>
+                <th>Average Risk Score</th>
+                <th>Suspicious Count</th>
+            </tr>
+            {% for row in zone_summary %}
+            <tr>
+                <td>{{ row.zone_id }}</td>
+                <td>{{ "%.2f"|format(row.avg_risk_score) }}</td>
+                <td>{{ row.suspicious_count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

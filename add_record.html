@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-record">Add Record</a>
+        <a href="/records">Records</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/predict">Predict</a>
+    </div>
+
+    <div class="container">
+        <h1>Add Surveillance Record</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="number" step="any" name="movement_score" placeholder="Movement Score" required>
+            <input type="number" name="person_count" placeholder="Person Count" required>
+            <input type="number" name="vehicle_count" placeholder="Vehicle Count" required>
+
+            <select name="night_activity" required>
+                <option value="">Night Activity?</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <input type="number" name="zone_id" placeholder="Zone ID" required>
+            <input type="number" step="any" name="temperature" placeholder="Temperature" required>
+            <input type="number" step="any" name="signal_loss" placeholder="Signal Loss" required>
+            <input type="number" name="alert_level" placeholder="Alert Level (1-5)" required>
+
+            <button type="submit" class="btn">Submit Record</button>
+        </form>
+    </div>
+</body>
+</html>
